@@ -35,7 +35,10 @@ def charger():
     return {"maj": "", "blocs": {}}
 
 def token():
-    for p in ["/tmp/ghtoken"]:
+    # 29/11/2026 : /tmp/ghtoken et le token de protocole30j etaient EXPIRES
+    # (push refuse « Invalid username or token »). Le token valide est desormais
+    # garde dans ~/.hermes/ghtoken (hors de tout depot : jamais commite).
+    for p in ["/home/hermeswebui/.hermes/ghtoken", "/tmp/ghtoken"]:
         f = pathlib.Path(p)
         if f.exists() and f.read_text().strip():
             return f.read_text().strip()
